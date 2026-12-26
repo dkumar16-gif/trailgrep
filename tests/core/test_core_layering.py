@@ -28,8 +28,10 @@ ALLOWED: Dict[str, Set[str]] = {
     "engine": {"core"},
     # The query language: parser, compiler to the engine's query form, row checks.
     "query": {"core", "engine"},
-    # The metadata store.
-    "store": set(),
+    # The metadata store. From `core` it takes one shared rule, what a tenant ID may look
+    # like (`core.tenancy`), which it checks before it binds a database to a tenant.
+    # `core` imports nothing, so the store still knows nothing of what is built on it.
+    "store": {"core"},
     # Parsers, one per source type.
     "sources": set(),
     # Alert destinations.
